@@ -1,5 +1,11 @@
 # EfuSeek
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Linux / GTK 4 — Search an offline file list"></p>
+
+<p align="center"><a href="#guide-1">运行</a> &nbsp; · &nbsp; <a href="#guide-3">操作</a> &nbsp; · &nbsp; <a href="#guide-5">限制</a></p>
+
 [![CI](https://github.com/100pangci/EfuSeek/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/EfuSeek/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/100pangci/EfuSeek)](https://github.com/100pangci/EfuSeek/releases)
 
@@ -18,6 +24,8 @@ EfuSeek → 本地 SQLite 高速搜索
 ```
 
 适合家庭服务器和 NAS：不遍历远程目录；搜索不会产生大量 SMB I/O；NAS 离线时仍可查看最后一次索引。后台仅检查 EFU 文件本身的 mtime 和大小。
+
+<a name="guide-1"></a>
 
 ## 运行
 
@@ -119,6 +127,8 @@ TOML 单引号字符串不用转义反斜线。映射按最长且有目录边界
 
 设置页修改 EFU / 映射立即生效；手工编辑其他配置后需重启。缓存按 EFU 来源路径分开保存为 `index-*.sqlite`，切换回旧来源可复用。早期版本的 `index.sqlite` 在元数据匹配时自动迁移，不访问 EFU 来确认，也不无条件重建。
 
+<a name="guide-3"></a>
+
 ## 操作
 
 | 操作 | 功能 |
@@ -186,6 +196,8 @@ Core 解析、搜索及映射不依赖 GTK；可运行 `cargo test --no-default-
 
 发现 EFU 的 mtime / size 与缓存不同后，只检查属性，显示“检测到索引更新，等待文件写入完成…”。**连续两次 `poll_seconds` 轮询得到相同 SourceStamp** 才开始完整读取（默认间隔 5 秒，首次建索引也适用）。变化、离线或属性读取失败会重新开始稳定计数，旧缓存保持可用。开始重建前再确认 stamp 仍等于已稳定值，保留构建前后 stamp 校验、完整性校验和原子替换作为第二道保护。不添加 watcher，不遍历 NAS。
 
+<a name="guide-5"></a>
+
 ## 限制
 
 - trigram 至少需要 3 个 Unicode 字符；1–2 字符搜索回退后台 SQL，百万条目时较慢，但可取消。
@@ -247,3 +259,7 @@ cargo run --locked --no-default-features --example release_notes -- \
 日志默认显示警告/错误；可设置 `RUST_LOG=info` 排查。日志可能包含私人路径，请先脱敏。`.gitignore` 排除了构建目录、EFU、SQLite 缓存、本地配置和时间戳备份；发布时不要手工添加这些文件。
 
 许可证为 **Mozilla Public License 2.0（MPL-2.0）**，完整条款见 [LICENSE](LICENSE)。依赖保留各自许可证。
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ EfuSeek</a></p>
